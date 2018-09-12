@@ -124,6 +124,7 @@ dependencies {
 注意：
 
 1.`lib_tcsuperplayer` 所依赖的 aar 版本必须与**步骤2**中的 aar 版本一致，否则会出现错误。
+
 2.若您的项目也使用了 `com.github.ctiao:DanmakuFlameMaster:0.5.3` 该依赖库，在保证兼容的前提下，建议将库的版本号统一。
 
 7.在您的项目 `app/AndroidManifest.xml` 中添加所需要的权限，如下所示
@@ -263,6 +264,7 @@ public class MainActivity extends AppCompatActivity {
 注意：
 
 1.`intent-filter` 中的 `action` 以及 `category` 是为了响应**悬浮窗模式下**重新切换到 Activity 界面的。
+
 2.`launchMode="singleTask"` 必须指定为 `singleTask` 否则悬浮窗模式切回 Activity 界面会出现异常。
 
 12.运行程序，如下图所示：
