@@ -1,6 +1,6 @@
 ## 功能介绍
 
-超级播放器是基于`TXVodPlayer`和`TXLivePlayer`实现的集视频信息拉取、横竖屏切换、清晰度选择、弹幕、直播时移等功能于一体的解决方案，**且完全开源**。帮助您在短时间内，打造一个媲美市面上各种流行视频App的播放体验。
+超级播放器是基于 `TXVodPlayer` 和 `TXLivePlayer` 实现的集视频信息拉取、横竖屏切换、清晰度选择、弹幕、直播时移等功能于一体的解决方案，**且完全开源**。帮助您在短时间内，打造一个媲美市面上各种流行视频App的播放体验。
 
 ![](https://mc.qcloudimg.com/static/img/c5a7b6e6e8cba617b76fee49aa03da18/image.png)
 
@@ -120,7 +120,7 @@ dependencies {
 如图所示：
 ![Android lib_tcsuperplayer gralde增加依赖](https://main.qcloudimg.com/raw/0f1e2494c58958af73ff9ea3aed5f52d.png)
 
-**注意：**
+注意：
 1.`lib_tcsuperplayer` 所依赖的 aar 版本必须与**步骤2**中的 aar 版本一致，否则会出现错误。
 2.若您的项目也使用了 `com.github.ctiao:DanmakuFlameMaster:0.5.3` 该依赖库，在保证兼容的前提下，建议将库的版本号统一。
 
@@ -138,7 +138,7 @@ dependencies {
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
 
-**注意：** 若 `targetSdkVersion` 在 `API 23 (Android 6.0)` 以上, 注意动态权限的申请；在 Demo 测试期间，您可以将 `targetSdkVersion` 设置为 `23` 进行测试。
+注意： 若 `targetSdkVersion` 在 `API 23 (Android 6.0)` 以上, 注意动态权限的申请；在 Demo 测试期间，您可以将 `targetSdkVersion` 设置为 `23` 进行测试。
 
 8.`rebuild` 一下 `project` 若没有发生错误，则工程配置成功。
 
