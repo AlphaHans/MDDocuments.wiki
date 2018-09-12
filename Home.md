@@ -95,29 +95,29 @@ allprojects {
 ```java
 android {
 
-​    defaultConfig {
+    defaultConfig {
 
-​        ...
+        ...
 
-​        ndk {
+        ndk {
 
-​            abiFilters "armeabi", "armeabi-v7a"
+            abiFilters "armeabi", "armeabi-v7a"
 
-​        }
+        }
 
-​    }
+    }
 
-​    ...
+    ...
 
-​    sourceSets {
+    sourceSets {
 
-​        main {
+        main {
 
-​            jniLibs.srcDirs = ['libs']
+            jniLibs.srcDirs = ['libs']
 
-​        }
+        }
 
-​    }
+    }
 
 }
 
@@ -125,13 +125,13 @@ android {
 
 dependencies {
 
-​    ...
+    ...
 
-​    //LiteAVSDK_XXX请按照下载的对应版本填写具体版本号，否则会出现编译错误。(本例使用的是 LiteAVSDK_Professional_4.9.206)
+    //LiteAVSDK_XXX请按照下载的对应版本填写具体版本号，否则会出现编译错误。(本例使用的是 LiteAVSDK_Professional_4.9.206)
 
-​    compile(name: 'LiteAVSDK_Professional_4.9.206', ext: 'aar')
+    compile(name: 'LiteAVSDK_Professional_4.9.206', ext: 'aar')
 
-​    ...
+    ...
 
 }
 ```
@@ -198,15 +198,15 @@ dependencies {
 ...
 dependencies {
 
-​    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile fileTree(dir: 'libs', include: ['*.jar'])
 
-​    // LiteAVSDK
+    // LiteAVSDK
 
-​    compile(name: 'LiteAVSDK_Professional', ext: 'aar')
+    compile(name: 'LiteAVSDK_Professional', ext: 'aar')
 
-​    // 超级播放器弹幕组件依赖
+    // 超级播放器弹幕组件依赖
 
-​    compile 'com.github.ctiao:DanmakuFlameMaster:0.5.3'
+    compile 'com.github.ctiao:DanmakuFlameMaster:0.5.3'
 
 }
 ...
@@ -219,15 +219,15 @@ dependencies {
 
 dependencies {
 
-​    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile fileTree(dir: 'libs', include: ['*.jar'])
 
-​    // LiteAVSDK
+    // LiteAVSDK
 
-​    compile(name: 'LiteAVSDK_Professional_4.9.206', ext: 'aar')
+    compile(name: 'LiteAVSDK_Professional_4.9.206', ext: 'aar')
 
-​    // 超级播放器弹幕组件依赖
+    // 超级播放器弹幕组件依赖
 
-​    compile 'com.github.ctiao:DanmakuFlameMaster:0.5.3'
+    compile 'com.github.ctiao:DanmakuFlameMaster:0.5.3'
 
 }
 
@@ -240,7 +240,7 @@ dependencies {
 
 注意：
 
-- `lib_tcsuperplayer` 所依赖的 aar 版本必须与****步骤2****中的 aar 版本一致，否则会出现错误。
+- `lib_tcsuperplayer` 所依赖的 aar 版本必须与**步骤2**中的 aar 版本一致，否则会出现错误。
 
 - 若您的项目也使用了 `com.github.ctiao:DanmakuFlameMaster:0.5.3` 该依赖库，在保证兼容的前提下，建议将库的版本号统一。
 
@@ -272,7 +272,7 @@ dependencies {
 
 注意： 
 
-- 若 `targetSdkVersion` 在 `API 23 (Android 6.0)` 以上, 注意动态权限的申请；在 Demo 测试期间，您可以将 `targetSdkVersion` 设置为 `23` 进行测试。
+- 若 `targetSdkVersion` 在 `API 25 (Android 6.0)` 以上, 注意动态权限的申请；在 Demo 测试期间，您可以将 `targetSdkVersion` 设置为 `21` 进行测试。
 
 
 
@@ -291,23 +291,23 @@ dependencies {
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 
-​    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
 
-​    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools"
 
-​    android:layout_width="match_parent"
+    android:layout_width="match_parent"
 
-​    android:layout_height="match_parent"
+    android:layout_height="match_parent"
 
-​    tools:context="com.hans.superplayertest.MainActivity">
+    tools:context="com.hans.superplayertest.MainActivity">
 
-​    <com.tencent.liteav.demo.play.SuperPlayerView
+    <com.tencent.liteav.demo.play.SuperPlayerView
 
-​        android:id="@+id/main_super_player_view"
+        android:id="@+id/main_super_player_view"
 
-​        android:layout_width="match_parent"
+        android:layout_width="match_parent"
 
-​        android:layout_height="200dp" />
+        android:layout_height="200dp" />
     
 </LinearLayout>
 ```
@@ -323,69 +323,69 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-​    private SuperPlayerView mSuperPlayerView;
+    private SuperPlayerView mSuperPlayerView;
 
 
 
-​    @Override
+    @Override
 
-​    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
 
-​        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);
 
-​        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main);
 
-​        mSuperPlayerView = findViewById(R.id.main_super_player_view);
-
-
+        mSuperPlayerView = findViewById(R.id.main_super_player_view);
 
 
 
-​        // 播放器配置
-
-​        SuperPlayerGlobalConfig prefs = SuperPlayerGlobalConfig.getInstance();
-
-​        // 开启悬浮窗播放
-
-​        prefs.enableFloatWindow = true;
-
-​        // 设置悬浮窗的初始位置和宽高
-
-​        SuperPlayerGlobalConfig.TXRect rect = new SuperPlayerGlobalConfig.TXRect();
-
-​        rect.x = 0;
-
-​        rect.y = 0;
-
-​        rect.width = 810;
-
-​        rect.height = 540;
-
-​        prefs.floatViewRect = rect;
-
-​        // 播放器默认缓存个数
-
-​        prefs.maxCacheItem = 5;
-
-​        // 设置播放器渲染模式
-
-​        prefs.enableHWAcceleration = true;
-
-​        prefs.renderMode = TXLiveConstants.RENDER_MODE_ADJUST_RESOLUTION;
 
 
+        // 播放器配置
 
-​        //通过fileid方式的视频信息配置
+        SuperPlayerGlobalConfig prefs = SuperPlayerGlobalConfig.getInstance();
 
-​        SuperPlayerModel model = new SuperPlayerModel();
+        // 开启悬浮窗播放
 
-​        model.appid = 1252463788;  // 默认的app id
+        prefs.enableFloatWindow = true;
 
-​        model.fileid = "5285890781763144364"; // 视频的fileid；
+        // 设置悬浮窗的初始位置和宽高
 
-​        // 开始播放
+        SuperPlayerGlobalConfig.TXRect rect = new SuperPlayerGlobalConfig.TXRect();
 
-​        mSuperPlayerView.playWithMode(model);
+        rect.x = 0;
+
+        rect.y = 0;
+
+        rect.width = 810;
+
+        rect.height = 540;
+
+        prefs.floatViewRect = rect;
+
+        // 播放器默认缓存个数
+
+        prefs.maxCacheItem = 5;
+
+        // 设置播放器渲染模式
+
+        prefs.enableHWAcceleration = true;
+
+        prefs.renderMode = TXLiveConstants.RENDER_MODE_ADJUST_RESOLUTION;
+
+
+
+        //通过fileid方式的视频信息配置
+
+        SuperPlayerModel model = new SuperPlayerModel();
+
+        model.appid = 1252463788;  // 默认的app id
+
+        model.fileid = "5285890781763144364"; // 视频的fileid；
+
+        // 开始播放
+
+        mSuperPlayerView.playWithMode(model);
     //        // 通过URL方式的视频信息配置
 
 //        SuperPlayerModel model2 = new SuperPlayerModel();
@@ -399,63 +399,63 @@ public class MainActivity extends AppCompatActivity {
 //        mSuperPlayerView.playWithMode(model2);
 
 
-​    }
+    }
     
-​    @Override
+    @Override
 
-​    protected void onResume() {
+    protected void onResume() {
 
-​        super.onResume();
+        super.onResume();
 
-​        // 重新开始播放
+        // 重新开始播放
 
-​        if (mSuperPlayerView.getPlayState() == SuperPlayerConst.PLAYSTATE_PLAY) {
+        if (mSuperPlayerView.getPlayState() == SuperPlayerConst.PLAYSTATE_PLAY) {
 
-​            mSuperPlayerView.onResume();
+            mSuperPlayerView.onResume();
 
-​            if (mSuperPlayerView.getPlayMode() == SuperPlayerConst.PLAYMODE_FLOAT) {
+            if (mSuperPlayerView.getPlayMode() == SuperPlayerConst.PLAYMODE_FLOAT) {
 
-​                mSuperPlayerView.requestPlayMode(SuperPlayerConst.PLAYMODE_WINDOW);
+                mSuperPlayerView.requestPlayMode(SuperPlayerConst.PLAYMODE_WINDOW);
 
-​            }
+            }
 
-​        }
+        }
 
-​    }
+    }
     
-​    @Override
+    @Override
 
-​    protected void onPause() {
+    protected void onPause() {
 
-​        super.onPause();
+        super.onPause();
 
-​        // 停止播放
+        // 停止播放
 
-​        if (mSuperPlayerView.getPlayMode() != SuperPlayerConst.PLAYMODE_FLOAT) {
+        if (mSuperPlayerView.getPlayMode() != SuperPlayerConst.PLAYMODE_FLOAT) {
 
-​            mSuperPlayerView.onPause();
+            mSuperPlayerView.onPause();
 
-​        }
+        }
 
-​    }
+    }
     
-​    @Override
+    @Override
 
-​    protected void onDestroy() {
+    protected void onDestroy() {
 
-​        super.onDestroy();
+        super.onDestroy();
 
-​        // 释放
+        // 释放
 
-​        mSuperPlayerView.release();
+        mSuperPlayerView.release();
 
-​        if (mSuperPlayerView.getPlayMode() != SuperPlayerConst.PLAYMODE_FLOAT) {
+        if (mSuperPlayerView.getPlayMode() != SuperPlayerConst.PLAYMODE_FLOAT) {
 
-​            mSuperPlayerView.resetPlayer();
+            mSuperPlayerView.resetPlayer();
 
-​        }
+        }
 
-​    }
+    }
 
 }
 ```
