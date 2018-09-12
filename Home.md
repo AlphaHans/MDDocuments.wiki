@@ -512,7 +512,7 @@ public class MainActivity extends AppCompatActivity {
 
 - 小窗口模式效果图：
 
-![Android 小窗口播放模式效果图](https://main.qcloudimg.com/raw/8d7dc5f8c6689ee11272ac16ff0dba88.jpg)
+![Android 小窗口播放模式效果图](https://main.qcloudimg.com/raw/02fe6d2be247c87195d55faa89f8e6c5.png)
 
 - 全屏模式效果图：
 
@@ -520,7 +520,7 @@ public class MainActivity extends AppCompatActivity {
 
 - 悬浮窗模式效果图：
 
-![Android 全屏播放模式效果图](https://main.qcloudimg.com/raw/897a0d9aed06f5d977abe3338a8316c2.jpg)
+![Android 全屏播放模式效果图](https://main.qcloudimg.com/raw/80f5b3c01d6f5a0f1980a8ed164abb79.png)
 
 注意：
 
