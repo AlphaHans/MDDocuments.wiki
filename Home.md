@@ -24,8 +24,6 @@
 
 
 
-## 接入详情
-
 ### 接入准备
 
 - 1.下载 SDK + Demo 开发包，下载地址为([Android](https://cloud.tencent.com/document/product/454/7873#Android))。
