@@ -166,7 +166,7 @@ Android Studio操作流程： File -> New -> Import Module，如图所示：
 
 
 
-#### 5.添加 module 依赖
+#### 5.工程添加依赖
 
 修改 `app` 中的  `build.gradle`  添加对 `lib_tcsuperplayer` module 的依赖。
 
@@ -190,7 +190,7 @@ dependencies {
 
 
 
-#### 6. 修改 Module 的依赖
+#### 6. 修改 module 的依赖
 
 修改 `lib_tcsuperplayer` module 中的 `build.gralde` 添加****步骤2****中的 aar 依赖。
 
