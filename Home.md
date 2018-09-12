@@ -80,6 +80,7 @@ Android Studio操作流程： File -> New -> Import Module，如图所示：
 ![Android 导入Module示意图2](https://main.qcloudimg.com/raw/cfc55c26c7dc63fa50175efe620a0bae.png)
 
 当前工程结构如图所示：
+
 ![Android 导入lib后工程结构示意图](https://main.qcloudimg.com/raw/021e902c047d5678e4d26f78ddb29bcd.png)
 
 5.修改 `app` 中的  `build.gradle`  添加对 `lib_tcsuperplayer` module 的依赖。
