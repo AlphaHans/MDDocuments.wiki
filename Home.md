@@ -35,15 +35,13 @@
 
 - 3.为了减少您的开发工作量，我们将播放器的 UI 代码完全开源，开源的代码位于 `lib_tcsuperplayer` Module 中。
 
-
-
 注意：
 
 - 为了减少开发的工作量以及后续的更新升级，不建议您修改 `lib_tcsuperplayer` 包名以及相关类名。
 
-
-
 ### 接入流程
+
+
 
 #### 1. 新建工程
 
@@ -82,13 +80,9 @@ allprojects {
 ...
 ```
 
-
-
 如图所示：
 
 ![Android 工程gradle修改示意图](https://main.qcloudimg.com/raw/412f56ab1b8849f67c34c363fc9aef1c.png)
-
-
 
 注意：
 
@@ -100,8 +94,7 @@ allprojects {
 
 将开发包中提供的 aar 文件，导入到 `app/libs/LiteAVSDK_XXX.aar` (本例使用的是 LiteAVSDK_Professional_4.9.206.aar)，并且在您的项目中指明使用该库：
 
-\```java
-
+```java
 android {
 
 ​    defaultConfig {
@@ -143,14 +136,11 @@ dependencies {
 ​    ...
 
 }
-
-\```
+```
 
 如图所示：
 
 ![Android app gradle修改示意图](https://main.qcloudimg.com/raw/781b5f70a9a08e13c5db355ec4614588.png)
-
-
 
 注意：
 
@@ -168,8 +158,6 @@ Android Studio操作流程： File -> New -> Import Module，如图所示：
 
 ![Android 导入Module示意图2](https://main.qcloudimg.com/raw/cfc55c26c7dc63fa50175efe620a0bae.png)
 
-
-
 当前工程结构如图所示：
 
 
@@ -182,21 +170,19 @@ Android Studio操作流程： File -> New -> Import Module，如图所示：
 
 修改 `app` 中的  `build.gradle`  添加对 `lib_tcsuperplayer` module 的依赖。
 
-\```java
-
+```java
 ...
 
 dependencies {
 
-​    ...
+    ...
 
-​    compile project(':lib_tcsuperplayer')
+    compile project(':lib_tcsuperplayer')
 
 }
 
 ...
-
-\```
+```
 
 如图所示：
 
@@ -210,8 +196,7 @@ dependencies {
 
 原来的依赖：
 
-\```java
-
+```java
 dependencies {
 
 ​    compile fileTree(dir: 'libs', include: ['*.jar'])
@@ -225,13 +210,11 @@ dependencies {
 ​    compile 'com.github.ctiao:DanmakuFlameMaster:0.5.3'
 
 }
-
-\```
+```
 
 修改后的依赖：
 
-\```java
-
+```java
 ...
 
 dependencies {
@@ -249,14 +232,11 @@ dependencies {
 }
 
 ...
-
-\```
+```
 
 如图所示：
 
 ![Android lib_tcsuperplayer gralde增加依赖](https://main.qcloudimg.com/raw/0f1e2494c58958af73ff9ea3aed5f52d.png)
-
-
 
 注意：
 
@@ -268,12 +248,9 @@ dependencies {
 
 #### 7.添加权限
 
-在您的项目 `app/AndroidManifest.xml` 中添加所需要的权限，如下所示
+在您的项目 `app/AndroidManifest.xml` 中添加所需要的权限，如下所示：
 
-
-
-\```java
-
+```java
 <!--网络权限-->
 
 <uses-permission android:name="android.permission.INTERNET" />
@@ -291,10 +268,7 @@ dependencies {
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
-\```
-
-
+```
 
 注意： 
 
@@ -312,8 +286,7 @@ dependencies {
 
 在 `activity_main` 中，引入 `SuperPlayerView` 布局并设置相关属性，完整布局如下：
 
-\```java
-
+```java
 <?xml version="1.0" encoding="utf-8"?>
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -328,8 +301,6 @@ dependencies {
 
 ​    tools:context="com.hans.superplayertest.MainActivity">
 
-
-
 ​    <com.tencent.liteav.demo.play.SuperPlayerView
 
 ​        android:id="@+id/main_super_player_view"
@@ -337,19 +308,17 @@ dependencies {
 ​        android:layout_width="match_parent"
 
 ​        android:layout_height="200dp" />
-
-
-
+    
 </LinearLayout>
+```
 
-\```
+
 
 #### 10.修改 Activity
 
 在 `MainActivity`中，绑定 `SuperPlayerView`，以点播视频为例，并初始化相关配置：
 
-\```java
-
+```java
 public class MainActivity extends AppCompatActivity {
 
 
@@ -417,10 +386,7 @@ public class MainActivity extends AppCompatActivity {
 ​        // 开始播放
 
 ​        mSuperPlayerView.playWithMode(model);
-
-
-
-//        // 通过URL方式的视频信息配置
+    //        // 通过URL方式的视频信息配置
 
 //        SuperPlayerModel model2 = new SuperPlayerModel();
 
@@ -433,13 +399,8 @@ public class MainActivity extends AppCompatActivity {
 //        mSuperPlayerView.playWithMode(model2);
 
 
-
 ​    }
-
-
-
-
-
+    
 ​    @Override
 
 ​    protected void onResume() {
@@ -461,9 +422,7 @@ public class MainActivity extends AppCompatActivity {
 ​        }
 
 ​    }
-
-
-
+    
 ​    @Override
 
 ​    protected void onPause() {
@@ -479,9 +438,7 @@ public class MainActivity extends AppCompatActivity {
 ​        }
 
 ​    }
-
-
-
+    
 ​    @Override
 
 ​    protected void onDestroy() {
@@ -501,46 +458,45 @@ public class MainActivity extends AppCompatActivity {
 ​    }
 
 }
+```
 
-\```
+
 
 #### 11.修改 AndroidManifest
 
 在 `AndroidManifest` 中，对 `MainActivity` 增加一些配置：
 
-\```java
-
+```java
 <activity android:name=".MainActivity"
 
-​    ....
+    ....
 
-​    android:screenOrientation="portrait"
+    android:screenOrientation="portrait"
 
-​    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:configChanges="orientation|keyboardHidden|screenSize"
 
-​    android:launchMode="singleTask"
+    android:launchMode="singleTask"
 
-​    android:windowSoftInputMode="stateHidden">
+    android:windowSoftInputMode="stateHidden">
 
-​    <intent-filter>
+    <intent-filter>
 
-​        ....
+        ....
 
-​        <action android:name="android.intent.action.MAIN" />
-
-
-
-​        <category android:name="android.intent.category.DEFAULT" />
+        <action android:name="android.intent.action.MAIN" />
 
 
 
-​        <action android:name="com.tencent.liteav.demo.play.action.float.click" />
+        <category android:name="android.intent.category.DEFAULT" />
 
-​    </intent-filter>
+
+
+        <action android:name="com.tencent.liteav.demo.play.action.float.click" />
+
+    </intent-filter>
 
 </activity>
-
-\```
+```
 
 注意：
 
@@ -558,19 +514,13 @@ public class MainActivity extends AppCompatActivity {
 
 ![Android 小窗口播放模式效果图](https://main.qcloudimg.com/raw/8d7dc5f8c6689ee11272ac16ff0dba88.jpg)
 
-
-
 - 全屏模式效果图：
 
 ![Android 全屏播放模式效果图](https://main.qcloudimg.com/raw/f1c91842e8b749cbc02419eeae072c55.jpg)
 
-
-
 - 悬浮窗模式效果图：
 
 ![Android 全屏播放模式效果图](https://main.qcloudimg.com/raw/897a0d9aed06f5d977abe3338a8316c2.jpg)
-
-
 
 注意：
 
@@ -586,19 +536,15 @@ public class MainActivity extends AppCompatActivity {
 
 ![格式](https://mc.qcloudimg.com/static/img/94c348ff7f854b481cdab7f5ba793921/image.jpg)
 
-
-
 推荐使用 FLV 协议(以 .flv 结尾的播放地址)。在超级播放使用方法如下：
 
-\``` java
-
+```java
 SuperPlayerModel superPlayerModel = new SuperPlayerModel();
 
 superPlayerModel.videoURL = "http://5815.liveplay.myqcloud.com/live/5815_89aad37e06ff11e892905cb9018cf0d4.flv";
 
 mSuperPlayerView.playWithMode(superPlayerModel); // 开始播放
-
-\```
+```
 
 
 
@@ -612,10 +558,7 @@ mSuperPlayerView.playWithMode(superPlayerModel); // 开始播放
 
 无缝切换前，需要在播放前提供不同清晰度的流地址。
 
-
-
-\``` java
-
+```java
 SuperPlayerModel superPlayerModel = new SuperPlayerModel();
 
 superPlayerModel.videoURL = "http://5815.liveplay.myqcloud.com/live/5815_89aad37e06ff11e892905cb9018cf0d4.flv";
@@ -627,12 +570,11 @@ superPlayerModel.multiVideoURLs.add(new SuperPlayerUrl("超清","http://5815.liv
 superPlayerModel.multiVideoURLs.add(new SuperPlayerUrl("高清","http://5815.liveplay.myqcloud.com/live/5815_89aad37e06ff11e892905cb9018cf0d4_900.flv"));
 
 superPlayerModel.multiVideoURLs.add(new SuperPlayerUrl("标清","http://5815.liveplay.myqcloud.com/live/5815_89aad37e06ff11e892905cb9018cf0d4_550.flv"));
+```
 
-\```
+
 
 在播放器中即可看到这几个清晰度，单击即可立即切换。
-
-
 
 ![直播清晰度](https://main.qcloudimg.com/raw/8cb10273fe2b6df81b36ddb79d0f4890.jpeg)
 
@@ -664,15 +606,9 @@ superPlayerModel.multiVideoURLs.add(new SuperPlayerUrl("标清","http://5815.liv
 
 超级播放器开启时移非常简单，您只需要在播放前配置好appId
 
-
-
-\```java
-
+```java
 superPlayerModel.appid = 1252463788;
-
-\```
-
-
+```
 
 appId在 腾讯云控制台 -> 账号信息 中可以查到。
 
@@ -680,13 +616,7 @@ appId在 腾讯云控制台 -> 账号信息 中可以查到。
 
 配置好appId，播放直播流就能在下面看到进度条。往后拖动即可回到指定位置，单击“返回直播”可观看最新直播流。
 
-
-
 ![](https://main.qcloudimg.com/raw/a3a4a18819aed49b919384b782a13957.jpeg)
-
-
-
-
 
 
 
@@ -714,12 +644,9 @@ appId在 腾讯云控制台 -> 账号信息 中可以查到。
 
 
 
-fileId播放需要填写 appId 和 fileId两个变量
+fileId播放需要填写 appId 和 fileId两个变量：
 
-
-
-\```java
-
+```java
 SuperPlayerModel superPlayerModel = new SuperPlayerModel();
 
 superPlayerModel.appid = 1252463788;
@@ -727,16 +654,13 @@ superPlayerModel.appid = 1252463788;
 superPlayerModel.fileid = "4564972819219071679";
 
 mSuperPlayerView.playWithMode(superPlayerModel); // 开始播放
-
-\```
+```
 
 通过fileId方式播放，播放器界面会显示后台已转码的各个清晰度，并能实现自由切换。
 
 
 
 #### fileId获取
-
-
 
 fileId在一般是在视频上传后，由服务器返回：
 
@@ -755,8 +679,6 @@ fileId在一般是在视频上传后，由服务器返回：
 
 
 ### 清晰度无缝切换
-
-
 
 通过fileId播放，如果视频有转码，播放器界面已经可以显示多个清晰度。无缝切换作为更好体验方式，在切换时不会明显感觉到重新加载的卡顿。
 
