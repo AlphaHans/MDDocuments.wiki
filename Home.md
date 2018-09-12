@@ -58,32 +58,31 @@
 修改工程的 `build.gralde` ，内容如下：
 
 ```java
-
 ...
 
 allprojects {
 
-​    repositories {
+    repositories {
 
-​        ...
+        ...
 
 
 
-​        flatDir {
+        flatDir {
 
-​            dirs 'libs'
+            dirs 'libs'
 
-​            dirs project(':app').file('libs')
+            dirs project(':app').file('libs')
 
-​        }
+        }
 
-​    }
+    }
 
 }
-
 ...
-
 ```
+
+
 
 如图所示：
 
